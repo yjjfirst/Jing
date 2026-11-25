@@ -2,7 +2,6 @@ pub mod model;
 
 use web_sys::{HtmlInputElement};
 use yew::prelude::*;
-use yew_router::prelude::*;
 use yewdux::prelude::*;
 use yew_icons::{Icon, IconData};
 use serde_json::json;
@@ -263,7 +262,9 @@ pub fn Tiers(props: &TiersProps) -> Html {
                 })
             }
             </div>
-            <NewTier queue_id={queue_id} on_changed={handle_changed.clone()}/>
+            if queue_id != 0 {
+                <NewTier queue_id={queue_id} on_changed={handle_changed.clone()}/>
+            }
         </div>
     }
 }
