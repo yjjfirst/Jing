@@ -79,6 +79,7 @@ pub fn list(domain: i32) -> Result<Vec<Queue>> {
 
     let mut result = queues
         .filter(domain_id.eq(domain))
+        .order_by(id)
         .load::<Queue>(&mut conn)?;
 
     if domain != 0 {

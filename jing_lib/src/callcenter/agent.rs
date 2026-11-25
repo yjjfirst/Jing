@@ -60,6 +60,7 @@ pub fn list(d_id: i32) -> Result<Vec<Agent>>{
     let mut conn = db_connect();
 
     let mut result = agents
+        .order_by(id)
         .load::<Agent>(&mut conn)?;
 
     if d_id != 0 {
