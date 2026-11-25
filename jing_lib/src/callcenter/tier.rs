@@ -63,6 +63,17 @@ pub fn list(q_id: i32) -> Result<Vec<Tier>> {
     Ok(result)
 }
 
+pub fn list_all() -> Result<Vec<Tier>> {
+    use crate::schema::tiers::dsl::*;
+    let mut conn = db_connect();
+
+    let result = tiers
+        .order(id.asc())
+        .load::<Tier>(&mut conn)?;
+
+    Ok(result)
+}
+
 pub fn update(tier: Tier) -> Result<()> {
     use crate::schema::tiers;
     use crate::schema::tiers::dsl::*;

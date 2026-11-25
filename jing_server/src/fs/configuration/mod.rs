@@ -35,7 +35,7 @@ pub fn serve (fs_req: FsRequest) -> Result<String> {
 
     let response = buf.into_inner().unwrap();
     let response: String = String::from_utf8(response).unwrap();
-    if fs_req.key_value == "acl.conf" {
+    if fs_req.key_value == "callcenter.conf" {
         println!("{}", response);
     }
 

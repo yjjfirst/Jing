@@ -77,21 +77,25 @@ pub fn list(domain: i32) -> Result<Vec<Queue>> {
     use crate::schema::queues::dsl::*;
     let mut conn = db_connect();
 
-    let mut result = queues
+    let result = queues
         .filter(domain_id.eq(domain))
         .order_by(id)
         .load::<Queue>(&mut conn)?;
 
-    if domain != 0 {
-        result = result
-            .iter()
-            .filter(|q| q.domain_id == domain)
-            .map(|q|q.clone())
-            .collect();
-    }
-
     Ok(result)
 
+
+}
+
+pub fn list_all() -> Result<Vec<Queue>> {
+    use crate::schema::queues::dsl::*;
+    let mut conn = db_connect();
+
+    let result = queues
+        .order_by(id)
+        .load::<Queue>(&mut conn)?;
+
+    Ok(result)
 }
 
 pub fn get(a_id: i32) -> Result<Queue> {

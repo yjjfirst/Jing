@@ -66,7 +66,7 @@ pub fn agent<W: Write>(w: &mut EventWriter<W>, agent: agent::Agent) {
 
 pub fn tiers <W: Write>(w: &mut EventWriter<W>) {
     start_element(w, "tiers", None);
-    let tiers = tier::list(0).unwrap();
+    let tiers = tier::list_all().unwrap();
     for t in tiers {
         tier(w, t);
     }
@@ -89,7 +89,7 @@ pub fn tier<W: Write>(w: &mut EventWriter<W>, tier: tier::Tier) {
 }
 
 pub fn queues<W: Write>(w: &mut EventWriter<W>) {
-    let queues = queue::list(0).unwrap();
+    let queues = queue::list_all().unwrap();
     start_element(w, "queues", None);
     for q in queues {
         queue(w, q);
