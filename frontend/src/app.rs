@@ -15,7 +15,7 @@ use crate::pages::cdr::{CdrRoute, cdr_switch};
 use crate::pages::dashboard::Dashboard;
 use crate::pages::recording::{RecordingRoute, recording_switch};
 use crate::pages::announcement::{AnnouncementRoute, announcement_switch};
-use crate::pages::conference::{ConfRoute, conf_switch};
+use crate::pages::conference::{ConferenceRootRoute, conference_switch};
 use crate::pages::ivr::{IvrRoute, ivr_switch};
 use crate::pages::callcenter::{CallcenterRootRoute, callcenter_root_switch};
 use crate::pages::login::Login;
@@ -70,7 +70,7 @@ pub enum Route {
     IvrRoot,
     #[at("/ivr/*")]
     Ivr,
-    #[at("/conference")]
+    #[at("/conference/conference")]
     ConferenceRoot,
     #[at("/conference/*")]
     Conference,
@@ -224,10 +224,10 @@ fn switch(routes: Route) -> Html {
             <Switch<RecordingRoute> render={recording_switch} />
         },
         Route::ConferenceRoot => html! {
-            <Switch<ConfRoute> render={conf_switch}/>
+            <Switch<ConferenceRootRoute> render={conference_switch}/>
         },
         Route::Conference => html! {
-            <Switch<ConfRoute> render={conf_switch}/>
+            <Switch<ConferenceRootRoute> render={conference_switch}/>
         },
         Route::AnnouncementRoot => html! {
             <Switch<AnnouncementRoute> render={announcement_switch} />
