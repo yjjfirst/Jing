@@ -8,10 +8,10 @@ use jing_lib::conference;
 pub fn conf_config(cfg: &mut web::ServiceConfig) {
     cfg
         .service(
-            web::resource("")
+            web::resource("/conference")
                 .route(web::get().to(index)))
         .service(
-            web::resource("/{id}")
+            web::resource("/conference/{id}")
                 .route(web::get().to(get))
                 .route(web::post().to(post))
                 .route(web::delete().to(delete))
