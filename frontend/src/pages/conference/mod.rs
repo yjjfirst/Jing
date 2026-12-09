@@ -9,6 +9,8 @@ use yew_router::prelude::*;
 use crate::components::header::Header;
 
 use conference::{ConfRoute, conf_switch};
+use profile::{ProfileRoute, profile_switch};
+use control::{ControlRoute, control_switch};
 
 #[derive(Clone, Routable, PartialEq)]
 pub enum ConferenceRootRoute {
@@ -68,7 +70,7 @@ pub fn Conference() -> Html {
                     checked={loc.path().contains("conference/profile")}
                     aria-label="Profile" />
                 <div class="tab-content">
-                {"profile"}
+                    <Switch<ProfileRoute> render={profile_switch} />
                 </div>
                 <input type="radio"
                     name="conference-tab"
@@ -77,6 +79,9 @@ pub fn Conference() -> Html {
                     onchange={handle_change.clone()}
                     checked={loc.path().contains("conference/control")}
                     aria-label="Control" />
+                <div class="tab-content">
+                    <Switch<ControlRoute> render={control_switch} />
+                </div>
             </div>
         </div>
     }

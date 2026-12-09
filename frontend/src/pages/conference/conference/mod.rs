@@ -232,7 +232,7 @@ pub fn ConfDetails(props: &ConfDetailProps) -> Html{
                         .as_string()
                         .unwrap(),
                 exten: form_data
-                        .get("exten")
+                        .get("extension")
                         .as_string()
                         .unwrap(),
 
