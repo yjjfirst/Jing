@@ -2,7 +2,7 @@ use xml::writer::{EventWriter};
 use std::io::Write;
 use crate::fs::xml_utils::{start_element, end_element, attrs, control, param};
 
-use jing_lib::conference::{conference_control, conference_profile};
+use jing_lib::conference::{control, profile};
 
 pub fn serve<W: Write>(w: &mut EventWriter<W>) {
     start_element(w,
@@ -23,7 +23,7 @@ pub fn serve<W: Write>(w: &mut EventWriter<W>) {
 }
 
 pub fn profiles<W: Write>(w: &mut EventWriter<W>) {
-    let profiles = conference_profile::profiles();
+    let profiles = profile::list();
     if let Err(_) = profiles {
         return;
     }
@@ -31,7 +31,7 @@ pub fn profiles<W: Write>(w: &mut EventWriter<W>) {
     let profiles = profiles.unwrap();
     for p in profiles {
         start_element(w, "profile", attrs(vec![("name", &p.name)]));
-        let params = conference_profile::params(p.id).unwrap();
+        let params = profile::params(p.id).unwrap();
         for p in params {
             param(w, &p.name, &p.value);
         }
@@ -40,7 +40,7 @@ pub fn profiles<W: Write>(w: &mut EventWriter<W>) {
 }
 
 pub fn control_groups<W: Write>(w: &mut EventWriter<W>) {
-    let groups = conference_control::groups();
+    let groups = control::groups();
 
     if let Err(_) = groups {
         return;
@@ -48,7 +48,7 @@ pub fn control_groups<W: Write>(w: &mut EventWriter<W>) {
 
     let groups = groups.unwrap();
     for g in groups {
-        let details = conference_control::details(g.id).unwrap();
+        let details = control::details(g.id).unwrap();
         start_element(w, "group", attrs(vec![("name", &g.name)]));
         for d in details {
             control(w, &d.action, &d.digits);

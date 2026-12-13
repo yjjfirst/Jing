@@ -1,7 +1,7 @@
-pub mod conference_control;
-pub mod conference_profile;
-pub mod conference_profile_param;
-pub mod conference_control_detail;
+pub mod control;
+pub mod profile;
+pub mod profile_param;
+pub mod control_detail;
 
 use diesel::prelude::*;
 use crate::error::{Result};

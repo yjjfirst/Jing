@@ -2,10 +2,10 @@ use super::customtable::{Ctable};
 use jing_lib::printable::{Printable};
 use structopt::StructOpt;
 use jing_lib::*;
-use jing_lib::conference::conference_profile as profile;
-use jing_lib::conference::conference_profile_param as param;
-use jing_lib::conference::conference_control as control;
-use jing_lib::conference::conference_control_detail as detail;
+use jing_lib::conference::profile as profile;
+use jing_lib::conference::profile_param as param;
+use jing_lib::conference::control as control;
+use jing_lib::conference::control_detail as detail;
 use super::domain;
 use crate::print_table;
 
@@ -228,7 +228,7 @@ fn exec_conference_profile_cmd(profile: ProfileCli) {
             profile::update(id, name, desc).unwrap();
         },
         ProfileCli::Ls => {
-            let profiles = profile::profiles().unwrap();
+            let profiles = profile::list().unwrap();
             print_conference_profiles(profiles);
         },
         ProfileCli::Param {param} => {

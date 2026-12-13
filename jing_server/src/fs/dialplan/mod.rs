@@ -174,7 +174,7 @@ fn conference<W: Write>(w: &mut EventWriter<W>, domain_id: i32, exten: String) {
     let conference = conference::get_by(domain_id, &exten);
 
     if let Ok(c) = conference {
-        let profile = conference::conference_profile::get(c.conference_profile_id).unwrap();
+        let profile = conference::profile::get(c.conference_profile_id).unwrap();
         action(w, "Answer", "");
         let data = format!("{}-$${{domain_name}}@{}",&c.exten, &profile.name);
         action(w, "conference",  &data);

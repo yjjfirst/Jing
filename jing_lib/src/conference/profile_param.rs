@@ -1,7 +1,7 @@
 use diesel::prelude::*;
 use crate::db_connect;
 use crate::error::Result;
-use super::conference_profile::ConferenceProfile;
+use super::profile::ConferenceProfile;
 use crate::schema::conference_profile_params;
 use crate::schema::conference_profile_params::*;
 use crate::schema::conference_profile_params::table;

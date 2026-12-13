@@ -1,3 +1,6 @@
+pub mod profile;
+pub mod control;
+
 use std::ops::Deref;
 use actix_web::{web, Responder};
 use super::Status;
@@ -14,7 +17,11 @@ pub fn conf_config(cfg: &mut web::ServiceConfig) {
             web::resource("/conference/{id}")
                 .route(web::get().to(get))
                 .route(web::post().to(post))
-                .route(web::delete().to(delete))
+                .route(web::delete().to(delete)))
+        .service(
+            web::resource("/profile")
+                .route(web::get().to(profile::index))
+
         );
 
 }

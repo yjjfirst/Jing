@@ -5,7 +5,7 @@ use crate::schema::conference_control_details;
 use crate::schema::conference_control_details::*;
 use crate::schema::conference_control_details::table;
 
-use super::conference_control::ConferenceControl;
+use super::control::ConferenceControl;
 use crate::util_macro::{Param, Fields};
 use crate::printable::{Printable};
 

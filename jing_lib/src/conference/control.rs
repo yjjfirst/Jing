@@ -4,8 +4,8 @@ use crate::db_connect;
 use crate::schema::conference_controls;
 use crate::util_macro::{Fields};
 use crate::printable::{Printable};
-use super::conference_control_detail::ConferenceControlDetail;
-use super::conference_control_detail;
+use super::control_detail::ConferenceControlDetail;
+use super::control_detail;
 
 #[derive(Identifiable,Queryable,Debug,PartialEq)]
 #[derive(Clone)]
@@ -48,7 +48,7 @@ pub fn add(a_name: &str, a_desc: &str) -> Result<()> {
 
         .load(&mut conn)?;
 
-    conference_control_detail::add_defaults(inserted.first().unwrap().id)?;
+    control_detail::add_defaults(inserted.first().unwrap().id)?;
 
     Ok(())
 }

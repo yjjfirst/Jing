@@ -4,8 +4,8 @@ use crate::db_connect;
 use crate::util_macro::{Fields};
 use crate::printable::{Printable};
 use crate::schema::{conference_profiles};
-use super::conference_profile_param::ConferenceProfileParam;
-use super::conference_profile_param;
+use super::profile_param::ConferenceProfileParam;
+use super::profile_param;
 
 #[derive(Identifiable,Queryable,Debug,PartialEq)]
 #[derive(Clone)]
@@ -17,7 +17,7 @@ pub struct ConferenceProfile {
 }
 
 
-pub fn profiles() -> Result<Vec<ConferenceProfile>> {
+pub fn list() -> Result<Vec<ConferenceProfile>> {
     use crate::schema::conference_profiles::dsl::*;
     let mut conn = db_connect();
     let result = conference_profiles
@@ -33,7 +33,7 @@ pub fn add(a_name: &str, a_desc: &str) -> Result<()> {
         .values((name.eq(a_name), description.eq(a_desc)))
         .load(&mut conn)?;
 
-    conference_profile_param::add_defaults(inserted.first().unwrap().id)?;
+    profile_param::add_defaults(inserted.first().unwrap().id)?;
 
     Ok(())
 }
