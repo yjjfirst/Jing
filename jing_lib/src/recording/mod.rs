@@ -12,7 +12,7 @@ use crate::schema::recordings;
 use crate::fs;
 use crate::error::{Result, Error};
 
-pub fn import(domain_id: i32, path: String) -> Result<()> {
+pub fn import(domain_id: i32, path: &str) -> Result<()> {
     let mut conn = db_connect();
     let parts: Vec<&str> = path.split('/').collect();
     let recording_dir = fs::eval("$${sounds_dir}");
@@ -25,11 +25,37 @@ pub fn import(domain_id: i32, path: String) -> Result<()> {
     let recording = NewRecording {
         name: &path,
         domain_id: domain_id,
-        description: Some("FS recording imported"),
+        description: Some(parts[1]),
     };
 
     diesel::insert_into(recordings::table)
         .values(&recording)
+        .execute(&mut conn)?;
+
+    Ok(())
+}
+
+pub fn import_defaults(domain_id: i32) -> Result<()> {
+    import(domain_id, "ivr/ivr-that_was_an_invalid_entry.wav")?;
+    import(domain_id, "voicemail/vm-goodbye.wav")?;
+    import(domain_id, "conference/conf-muted.wav")?;
+    import(domain_id, "conference/conf-unmuted.wav")?;
+    import(domain_id, "conference/conf-alone.wav")?;
+    import(domain_id, "conference/conf-kicked.wav")?;
+    import(domain_id, "conference/conf-locked.wav")?;
+    import(domain_id, "conference/conf-is-locked.wav")?;
+    import(domain_id, "conference/conf-is-unlocked.wav")?;
+    import(domain_id, "conference/conf-pin.wav")?;
+    import(domain_id, "conference/conf-bad-pin.wav")?;
+    Ok(())
+}
+
+pub fn del_defaults(d_id: i32) -> Result<()> {
+    use crate::schema::recordings::dsl::*;
+
+    let mut conn = db_connect();
+    diesel::delete(recordings)
+        .filter(domain_id.eq(d_id))
         .execute(&mut conn)?;
 
     Ok(())

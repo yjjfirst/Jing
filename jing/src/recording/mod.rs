@@ -48,7 +48,7 @@ pub fn exec_recording_cmd(recording: RecordingCli) {
             recording::add(domain_id, name, path, desc).unwrap();
         },
         RecordingCli::Import {path} => {
-            recording::import(domain_id, path).unwrap();
+            recording::import(domain_id, &path).unwrap();
         },
         RecordingCli::Del {id} =>{
             recording::del(id).unwrap();

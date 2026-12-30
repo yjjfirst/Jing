@@ -4,6 +4,7 @@ use models::*;
 use diesel::prelude::*;
 use crate::db_connect;
 use crate::schema::domains;
+use crate::recording::{import_domain_defaults};
 use crate::error::{Result, Error};
 use crate::fs::{is_var, eval};
 
@@ -12,9 +13,14 @@ pub fn add_domain(domain_name: &str) -> Result<()>{
     let new_domain = NewDomain {
         domain_name,
     };
-    diesel::insert_into(domains::table)
+    let inserted_rows: Vec<Domain> =diesel::insert_into(domains::table)
         .values(&new_domain)
-        .execute(&mut conn)?;
+        .get_results(&mut conn)?;
+
+    let domain = inserted_rows.first().unwrap();
+    let domain_id = domain.id;
+
+    import_domain_defaults(domain_id)?;
 
     Ok(())
 }

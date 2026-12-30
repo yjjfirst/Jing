@@ -20,10 +20,11 @@ pub fn conf_config(cfg: &mut web::ServiceConfig) {
                 .route(web::delete().to(delete)))
         .service(
             web::resource("/profile")
-                .route(web::get().to(profile::index))
-
+                .route(web::get().to(profile::index)))
+        .service(
+            web::resource("/profile/{id}")
+                .route(web::get().to(profile::get))
         );
-
 }
 
 async fn index(_path: web::Path<i32>) -> impl Responder {
